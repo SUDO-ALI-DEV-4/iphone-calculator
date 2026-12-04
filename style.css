@@ -1,0 +1,122 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #181818;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+padding: 20px;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 390px;
+    padding: 25px;
+    background: #000;
+    border-radius: 35px;
+}
+
+.display {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 15px 5px 30px;
+    overflow: hidden;
+}
+
+.previous-operand {
+    min-height: 30px;
+    color: #999;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.current-operand {
+    color: white;
+    font-size: clamp(45px, 12vw, 70px);
+    font-weight: 300;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+button {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    border: none;
+    border-radius: 50%;
+    background: #333333;
+    color: white;
+    font-size: 27px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(1.3);
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+button.function {
+    background: #a5a5a5;
+    color: #000;
+}
+
+button.operator {
+    background: #ff9f0a;
+    color: white;
+}
+
+button.operator.active {
+    background: white;
+    color: #ff9f0a;
+}
+
+button.zero {
+    grid-column: span 2;
+    aspect-ratio: 2.1 / 1;
+    border-radius: 50px;
+    text-align: left;
+    padding-left: 28px;
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 12px;
+    }
+
+    .calculator {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .buttons {
+        gap: 10px;
+    }
+
+    button {
+        font-size: 24px;
+    }
+}
